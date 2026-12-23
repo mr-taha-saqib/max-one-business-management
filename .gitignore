@@ -1,0 +1,28 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+test-results/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.vercel/
+*.log
+
+# secrets: only the example file is ever committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# local Supabase state and backups
+supabase/.branches/
+supabase/.temp/
+backups/
+*.dump
+*.sql.gz
+*.gpg
+.next-live/

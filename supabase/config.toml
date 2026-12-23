@@ -1,0 +1,22 @@
+# Settings for local development with the Supabase CLI (supabase start).
+project_id = "holdwise"
+
+[api]
+schemas = ["public", "storage"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = true
+# Must stay on: a confirmed address is what links an account to its profile.
+enable_confirmations = true

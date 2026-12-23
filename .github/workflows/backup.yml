@@ -1,0 +1,34 @@
+# Nightly encrypted database backup. Does nothing until both secrets are set:
+#   SUPABASE_DB_URL, BACKUP_PASSPHRASE  (Settings > Secrets and variables > Actions)
+# Artifacts of a public repository can be downloaded by anyone signed in to GitHub, which is why the dump is encrypted.
+name: Database backup
+on:
+  schedule: [{ cron: '17 2 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check configuration
+        id: config
+        run: |
+          if [ -n "$SUPABASE_DB_URL" ] && [ -n "$BACKUP_PASSPHRASE" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Backup skipped: SUPABASE_DB_URL or BACKUP_PASSPHRASE is not set."; fi
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.ready == 'true'
+      - name: Install the Postgres 17 client
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - if: steps.config.outputs.ready == 'true'
+        run: bash scripts/backup.sh
+      - uses: actions/upload-artifact@v4
+        if: steps.config.outputs.ready == 'true'
+        with: { name: holdwise-backup, path: backups/, retention-days: 30, if-no-files-found: error }
