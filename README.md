@@ -2,6 +2,8 @@
 
 Business management for a group of companies: projects, money, people, reports and documents in one place. In English and Polish, on desktop, tablet and phone, with or without internet.
 
+**[Open the live demo](https://mr-taha-saqib.github.io/holdwise-business-management/)** (fictional data, kept in your browser)
+
 ![Dashboard](docs/screenshots/dashboard.png)
 
 | Project in the dark theme | Finance | Phone |
