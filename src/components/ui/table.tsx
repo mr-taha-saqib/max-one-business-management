@@ -65,7 +65,7 @@ export function DataTable<R extends { id: string }>({ rows, columns, initialSort
           </thead>
           <tbody>
             {sorted.slice(0, limit).map((r) => (
-              <tr key={r.id} className={cx('border-b border-line last:border-0', onRow && 'cursor-pointer transition-colors hover:bg-raised')}
+              <tr key={r.id} className={cx('group/row border-b border-line last:border-0', 'transition-colors hover:bg-raised/60', onRow && 'cursor-pointer')}
                 onClick={onRow ? (e) => { if (!(e.target as HTMLElement).closest('a,button,select,input,label')) onRow(r); } : undefined}>
                 {columns.map((c) => (
                   <td key={c.key} className={cx('px-3 py-3 align-middle first:pl-5 last:pr-5', c.right && 'text-right whitespace-nowrap', c.from && hidden[c.from])}>{c.cell(r)}</td>

@@ -2,7 +2,7 @@
 
 import { ChevronLeft, FileText, Gavel, ListChecks, MessageSquareText, Pencil, Plus, SearchX, Stamp, Trash2, Upload, Wallet } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { DocumentTable } from '@/components/documents-table';
 import { DocumentForm, EntryForm, ProjectForm, TaskForm, TransactionForm } from '@/components/forms';
 import { ApprovalBadge, DueDate, Person, PriorityLabel, StatusBadge, useSectionName } from '@/components/labels';
@@ -10,6 +10,7 @@ import { DecisionButtons, TaskTable } from '@/components/lists';
 import { TransactionTable } from '@/components/transactions-table';
 import { AppLink, Button, Empty, IconButton, PageHeader, Panel, Progress, Segmented, useGo } from '@/components/ui/basics';
 import { confirm, run, toast } from '@/components/ui/feedback';
+import { daysBetween, today } from '@/lib/dates';
 import { useI18n } from '@/lib/i18n';
 import { projectProgress, totals } from '@/lib/metrics';
 import { canRemoveEntry, managesProject } from '@/lib/permissions';
@@ -29,7 +30,7 @@ function ProgressControl({ project, value, editable }: { project: Project; value
   const save = async () => { if (draft !== null && draft !== project.progress) await run(() => update('projects', project.id, { progress: draft }), 'progress_saved'); setDraft(null); };
   return (
     <div className="flex items-center gap-3">
-      <input type="range" min={0} max={100} step={5} value={shown} aria-label={t('progress')} className="min-w-0 flex-1 accent-(--brand)" onChange={(e) => setDraft(Number(e.target.value))} onPointerUp={() => void save()} onKeyUp={() => void save()} onBlur={() => void save()} />
+      <input type="range" min={0} max={100} step={5} value={shown} aria-label={t('progress')} className="range" style={{ '--at': `${shown}%` } as CSSProperties} onChange={(e) => setDraft(Number(e.target.value))} onPointerUp={() => void save()} onKeyUp={() => void save()} onBlur={() => void save()} />
       <span className="w-10 text-right">{shown}%</span>
     </div>
   );
@@ -101,6 +102,7 @@ export default function ProjectPage() {
   const company = data.companies.find((c) => c.id === project.company_id);
   const sum = totals(transactions);
   const used = project.budget ? Math.round((sum.expense / project.budget) * 100) : 0;
+  const daysLeft = daysBetween(today(), project.due_date);
   const close = () => setOpen(null);
 
   async function removeProject() {
@@ -118,23 +120,29 @@ export default function ProjectPage() {
   return (
     <>
       <AppLink href="/projects" className="mb-3 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><ChevronLeft size={16} aria-hidden />{t('nav.projects')}</AppLink>
-      <PageHeader title={project.name} lead={project.description}>
+      <PageHeader title={<span className="flex flex-wrap items-center gap-x-4 gap-y-2">{project.name}<span className="text-[15px] tracking-normal"><StatusBadge status={project.status} /></span></span>} lead={project.description}>
         {manages && <><Button icon={Trash2} onClick={() => void removeProject()}>{t('delete')}</Button><Button icon={Pencil} variant="primary" onClick={() => setOpen({ form: 'project' })}>{t('edit')}</Button></>}
       </PageHeader>
       <div className="grid items-start gap-5 xl:grid-cols-[1fr_20rem]">
-        <aside className="grid gap-5 md:grid-cols-2 xl:order-2 xl:grid-cols-1">
+        <aside className="grid gap-5 md:grid-cols-2 order-2 xl:grid-cols-1">
           <Panel title={t('overview')}>
             <ProgressControl project={project} value={projectProgress(project, data.tasks)} editable={manages} />
             <dl className="mt-3 divide-y divide-line">
-              <div className={row}><dt className="text-muted">{t('status')}</dt><dd><StatusBadge status={project.status} /></dd></div>
               <div className={row}><dt className="text-muted">{t('priority')}</dt><dd><PriorityLabel priority={project.priority} /></dd></div>
               <div className={row}><dt className="text-muted">{t('start_date')}</dt><dd>{f.date(project.start_date)}</dd></div>
               <div className={row}><dt className="text-muted">{t('deadline')}</dt><dd><DueDate date={project.due_date} done={project.status === 'completed'} /></dd></div>
+              {daysLeft >= 0 && project.status !== 'completed' && <div className={row}><dt className="text-muted">{t('days_left')}</dt><dd>{daysLeft}</dd></div>}
               <div className={row}><dt className="text-muted">{t('company')}</dt><dd className="text-right">{company ? <AppLink href={`/company?id=${company.id}`} className="hover:text-brand hover:underline">{company.name}</AppLink> : '–'}</dd></div>
               <div className={row}><dt className="text-muted">{t('section')}</dt><dd className="text-right"><AppLink href={`/section?s=${section?.slug}`} className="hover:text-brand hover:underline">{sectionName(section)}</AppLink></dd></div>
               <div className={row}><dt className="text-muted">{t('budget')}</dt><dd>{f.money(project.budget)}</dd></div>
-              {manages && project.budget > 0 && <div className={row}><dt className="text-muted">{t('budget_used')}</dt><dd className={used > 100 ? 'font-medium text-bad' : undefined}>{used}%</dd></div>}
             </dl>
+            {manages && project.budget > 0 && (
+              <div className="mt-2 rounded-xl bg-raised p-3.5">
+                <p className="flex justify-between gap-3 text-sm"><span className="text-muted">{t('budget_used')}</span><b className={used > 100 ? 'font-semibold text-bad' : 'font-semibold'}>{used}%</b></p>
+                <div aria-hidden className="mt-2 h-1.5 overflow-hidden rounded-full bg-track"><div className={used > 100 ? 'h-full rounded-full bg-bad' : 'h-full rounded-full bg-brand'} style={{ width: `${Math.min(used, 100)}%` }} /></div>
+                <p className="mt-2 text-sm text-muted">{t('spent')} {f.money(sum.expense)}</p>
+              </div>
+            )}
           </Panel>
           <Panel title={t('team')}>
             <p className="mb-2 text-sm text-muted">{t('manager')}</p><Person id={project.manager_id} />

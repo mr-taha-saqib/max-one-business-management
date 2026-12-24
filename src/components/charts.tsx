@@ -31,8 +31,8 @@ export function CashFlowChart({ data, height = 260 }: { data: { month: string; i
       <figcaption className="mb-3 flex gap-5"><Key color="var(--income)" label={t('income')} /><Key color="var(--expense)" label={t('expenses')} /></figcaption>
       <div style={{ height }} aria-hidden>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height }}>
-          <BarChart data={data} barGap={2} barCategoryGap="28%" margin={{ top: 4, right: 0, bottom: 0, left: 0 }} accessibilityLayer={false}>
-            <CartesianGrid vertical={false} stroke="var(--line)" />
+          <BarChart data={data} barGap={3} barCategoryGap="30%" margin={{ top: 4, right: 0, bottom: 0, left: 0 }} accessibilityLayer={false}>
+            <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="2 5" />
             <XAxis dataKey="month" tickFormatter={f.month} {...axis} interval="equidistantPreserveStart" minTickGap={6} />
             <YAxis ticks={ticks} domain={[0, ticks.at(-1)!]} interval={0} tickFormatter={(v: number) => f.compact(v)} width={62} {...axis} />
             <Tooltip
@@ -41,7 +41,7 @@ export function CashFlowChart({ data, height = 260 }: { data: { month: string; i
                 const r = payload?.[0]?.payload as { month: string; income: number; expense: number } | undefined;
                 if (!active || !r) return null;
                 return (
-                  <div className="space-y-1 rounded-lg border border-line bg-surface px-3 py-2 shadow-lg">
+                  <div className="space-y-1 rounded-xl bg-surface px-3.5 py-2.5 shadow-xl ring-1 ring-line">
                     <p className="text-sm font-medium">{f.monthYear(r.month)}</p>
                     <Key color="var(--income)" label={t('income')} value={f.money(r.income)} />
                     <Key color="var(--expense)" label={t('expenses')} value={f.money(r.expense)} />
@@ -50,8 +50,8 @@ export function CashFlowChart({ data, height = 260 }: { data: { month: string; i
                 );
               }}
             />
-            <Bar dataKey="income" fill="var(--income)" radius={[4, 4, 0, 0]} maxBarSize={20} isAnimationActive={false} />
-            <Bar dataKey="expense" fill="var(--expense)" radius={[4, 4, 0, 0]} maxBarSize={20} isAnimationActive={false} />
+            <Bar dataKey="income" fill="var(--income)" radius={[4, 4, 0, 0]} maxBarSize={18} isAnimationActive={false} />
+            <Bar dataKey="expense" fill="var(--expense)" radius={[4, 4, 0, 0]} maxBarSize={18} isAnimationActive={false} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -73,11 +73,11 @@ export function CategoryBars({ data, color = 'var(--expense)' }: { data: { categ
   const { t, f } = useI18n();
   const max = Math.max(1, ...data.map((d) => d.amount));
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-4">
       {data.map((d) => (
         <li key={d.category}>
           <div className="mb-1 flex justify-between gap-3 text-sm"><span>{t(`category.${d.category}` as MessageKey)}</span><span className="text-muted">{f.money(d.amount)}</span></div>
-          <div className="h-2 rounded-r-sm" style={{ width: `${Math.max(1, (d.amount / max) * 100)}%`, background: color }} />
+          <div className="h-1.5 overflow-hidden rounded-full bg-track"><div className="h-full rounded-full" style={{ width: `${Math.max(1, (d.amount / max) * 100)}%`, background: color }} /></div>
         </li>
       ))}
     </ul>

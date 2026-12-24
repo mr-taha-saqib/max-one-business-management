@@ -86,7 +86,7 @@ export function Person({ id, small }: { id: string | null | undefined; small?: b
 
 export function People({ list }: { list: Profile[] }) {
   return (
-    <span className="inline-flex items-center -space-x-1">
+    <span className="inline-flex items-center -space-x-0.5">
       {list.slice(0, 4).map((p) => <Avatar key={p.id} name={p.full_name} size={28} />)}
       {list.length > 4 && <span className="pl-3 text-sm text-muted">+{list.length - 4}</span>}
       <span className="sr-only">{list.map((p) => p.full_name).join(', ')}</span>

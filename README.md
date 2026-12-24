@@ -21,14 +21,14 @@ Open http://localhost:3000 and pick a role. Without Supabase settings the app ru
 
 ## Features
 
-- **Dashboard:** revenue, expenses and result against the previous period; eight independent project sections; deadlines, pending approvals and recent activity.
+- **Dashboard:** net result with its monthly history, eight independent project sections, and a "Needs your attention" row that links to the approvals, tasks, documents and reports behind each number.
 - **Projects:** list and drag-and-drop board, team, priorities, deadlines, tasks, automatic or manual progress, notes, decisions and approvals.
 - **Companies:** separate details, people, documents and accounts for each one.
 - **Finance:** income and expenses with filters, categories, charts and result by company.
 - **Reports:** daily and weekly, from draft to submitted to reviewed, with figures filled in from the records.
 - **Documents:** upload and download up to 10 MB, expiry warnings.
 - **Roles:** Admin / President, Manager and Employee, enforced in the database.
-- **Everywhere:** Excel and CSV export, search (Ctrl+K), filters, sorting, notifications, light and dark theme.
+- **Everywhere:** create records from any page, undo, Excel and CSV export, search (Ctrl+K), filters, sorting, notifications, light and dark theme.
 - **Offline:** installable app; pages open and changes are kept without internet. In live mode they are sent when the connection returns.
 
 ## Connect Supabase

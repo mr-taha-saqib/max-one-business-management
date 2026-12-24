@@ -33,7 +33,7 @@ export default function SectionPage() {
   const order = { active: 0, planned: 1, on_hold: 2, completed: 3 };
   return (
     <>
-      <PageHeader title={<span className="flex items-center gap-3"><Icon size={28} className="shrink-0 text-brand" aria-hidden />{name(section)}</span>} lead={lang === 'pl' ? section.description_pl : section.description_en}>
+      <PageHeader title={<span className="flex items-center gap-4"><span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-nav text-white"><Icon size={24} aria-hidden /></span>{name(section)}</span>} lead={lang === 'pl' ? section.description_pl : section.description_en}>
         {isAdmin(me) && <Button icon={Pencil} onClick={() => setForm('section')}>{t('edit_section')}</Button>}
         {finance && <Button icon={Plus} variant="primary" onClick={() => setForm('project')}>{t('new_project')}</Button>}
       </PageHeader>

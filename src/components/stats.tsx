@@ -16,10 +16,10 @@ export function StatStrip({ items }: { items: Stat[] }) {
         const delta = s.now !== undefined && s.before !== undefined ? change(s.now, s.before) : null;
         const good = delta === null || Math.abs(delta) < 0.0005 ? null : delta > 0 === (s.goodWhenUp ?? true);
         return (
-          <div key={s.label} className={cx('min-w-0 border-line px-4 py-4 sm:px-5', i % 2 === 1 && 'border-l', i > 1 && 'max-lg:border-t', i > 0 && 'lg:border-l')}>
+          <div key={s.label} className={cx('min-w-0 border-line px-4 py-4 sm:px-6 sm:py-5', i % 2 === 1 && 'border-l', i > 1 && 'max-lg:border-t', i > 0 && 'lg:border-l')}>
             <dt className="text-sm text-muted">{s.label}</dt>
             <dd className="mt-1">
-              <span className={cx('block truncate text-xl font-semibold tracking-tight sm:text-[1.65rem] sm:leading-tight', s.alert && 'text-bad')}>{s.value}</span>
+              <span className={cx('block truncate text-xl font-semibold tracking-tight sm:text-[1.75rem] sm:tracking-[-0.025em] sm:leading-tight', s.alert && 'text-bad')}>{s.value}</span>
               {delta !== null ? (
                 <span className="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm">
                   <span className={cx('inline-flex items-center gap-1 font-medium', good === null ? 'text-muted' : good ? 'text-good' : 'text-bad')}>

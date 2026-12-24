@@ -1,6 +1,7 @@
 'use client';
 
 import { ListChecks, Plus } from 'lucide-react';
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { TaskForm } from '@/components/forms';
 import { overdueTasks, TaskTable } from '@/components/lists';
@@ -13,12 +14,12 @@ import { PRIORITIES, TASK_STATUSES } from '@/lib/types';
 
 const EMPTY = { q: '', status: 'open', priority: '', project: '', assignee: '' };
 
-export default function TasksPage() {
+function Tasks({ late }: { late: boolean }) {
   const { t } = useI18n();
   const me = useMe();
   const data = useData();
   const manager = seesFinance(me);
-  const [scope, setScope] = useState<'mine' | 'all' | 'late'>(manager ? 'all' : 'mine');
+  const [scope, setScope] = useState<'mine' | 'all' | 'late'>(late ? 'late' : manager ? 'all' : 'mine');
   const [filter, setFilter] = useState(EMPTY);
   const [creating, setCreating] = useState(false);
   const by = (k: keyof typeof EMPTY) => (v: string) => setFilter({ ...filter, [k]: v });
@@ -47,4 +48,9 @@ export default function TasksPage() {
       {creating && <TaskForm onClose={() => setCreating(false)} />}
     </>
   );
+}
+
+export default function TasksPage() {
+  const late = useSearchParams().get('view') === 'late';
+  return <Tasks key={String(late)} late={late} />;
 }

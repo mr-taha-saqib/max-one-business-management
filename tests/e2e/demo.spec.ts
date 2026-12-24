@@ -169,6 +169,46 @@ test('board: moving a card changes the project status', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'On hold' }).getByText('Conference season')).toBeVisible();
 });
 
+test('dashboard numbers open the list behind them', async ({ page }) => {
+  await enter(page, 'Admin / President');
+  const strip = page.getByRole('region', { name: 'Needs your attention' });
+  for (const [label, heading, table] of [['Overdue tasks', 'Tasks', 'Tasks'], ['Documents to renew', 'Documents', 'Documents']] as const) {
+    await page.goto('/');
+    const link = strip.getByRole('link', { name: new RegExp(label) });
+    const count = Number(/\d+/.exec(await link.innerText())![0]);
+    expect(count).toBeGreaterThan(0);
+    await link.click();
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    await expect(page.getByRole('table', { name: table }).getByRole('row')).toHaveCount(count + 1);
+  }
+  await page.goto('/');
+  await strip.getByRole('link', { name: /Reports to review/ }).click();
+  await expect(page.getByRole('combobox', { name: 'Status' })).toHaveValue('submitted');
+  await page.goto('/');
+  await strip.getByRole('link', { name: /Approvals waiting/ }).click();
+  await expect(page.getByRole('heading', { name: 'Waiting for a decision' })).toBeInViewport();
+});
+
+test('create from any page, and undo a finished task', async ({ page }) => {
+  await enter(page, 'Admin / President', '/tasks');
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'New task' }).click();
+  const dialog = page.getByRole('dialog', { name: 'New task' });
+  await dialog.getByLabel('Task').fill('Call the notary');
+  await dialog.getByRole('button', { name: 'Add task' }).click();
+  await toast(page, 'Task added');
+  await page.getByRole('checkbox', { name: 'Done: Call the notary' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Done: Call the notary' })).toBeHidden();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Done: Call the notary' })).not.toBeChecked();
+
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await enter(page, 'Employee', '/companies');
+  await page.getByRole('button', { name: 'Create', exact: true }).click();
+  await expect(page.getByRole('banner').getByRole('button', { name: 'Write report' })).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('button', { name: 'New project' })).toBeHidden();
+});
+
 test('search, language and theme', async ({ page }) => {
   await enter(page, 'Admin / President');
   await page.keyboard.press('Control+k');

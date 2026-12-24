@@ -43,12 +43,12 @@ function Detail({ report, onEdit }: { report: Report; onEdit: () => void }) {
   );
 }
 
-export default function ReportsPage() {
+function Reports({ initialStatus }: { initialStatus: string }) {
   const { t, f } = useI18n();
   const data = useData();
   const router = useRouter();
   const linked = useSearchParams().get('id');
-  const [filter, setFilter] = useState(EMPTY);
+  const [filter, setFilter] = useState({ ...EMPTY, status: initialStatus });
   const [form, setForm] = useState<Report | 'new' | null>(null);
   const by = (k: keyof typeof EMPTY) => (v: string) => setFilter({ ...filter, [k]: v });
   const company = (r: Report) => data.companies.find((c) => c.id === r.company_id)?.name ?? '';
@@ -56,7 +56,7 @@ export default function ReportsPage() {
   const rows = data.reports.filter((r) => (!filter.type || r.type === filter.type) && (!filter.company || r.company_id === filter.company) && (!filter.status || r.status === filter.status) &&
     (!filter.q || `${r.summary} ${r.achievements} ${r.blockers} ${r.plan} ${author(r)}`.toLowerCase().includes(filter.q.toLowerCase()))).sort((a, b) => b.period_end.localeCompare(a.period_end) || b.created_at.localeCompare(a.created_at));
   const shown = rows.find((r) => r.id === linked) ?? rows[0];
-  const show = (r: Report) => router.replace(`/reports?id=${r.id}`, { scroll: false });
+  const show = (r: Report) => router.replace(`/reports?${initialStatus ? `status=${initialStatus}&` : ''}id=${r.id}`, { scroll: false });
   return (
     <>
       <PageHeader title={t('nav.reports')} lead={t('reports_lead')}>
@@ -88,4 +88,9 @@ export default function ReportsPage() {
       {form && <ReportForm report={form === 'new' ? undefined : form} onClose={() => setForm(null)} />}
     </>
   );
+}
+
+export default function ReportsPage() {
+  const status = useSearchParams().get('status') === 'submitted' ? 'submitted' : '';
+  return <Reports key={status} initialStatus={status} />;
 }

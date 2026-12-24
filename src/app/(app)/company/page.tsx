@@ -9,7 +9,7 @@ import { CompanyForm, DocumentForm, ProjectForm, TransactionForm } from '@/compo
 import { ProjectRows } from '@/components/lists';
 import { StatStrip } from '@/components/stats';
 import { TransactionTable } from '@/components/transactions-table';
-import { AppLink, Avatar, Button, Empty, PageHeader, Panel, useGo } from '@/components/ui/basics';
+import { AppLink, Avatar, Button, Empty, Monogram, PageHeader, Panel, useGo } from '@/components/ui/basics';
 import { confirm, toast, toastError } from '@/components/ui/feedback';
 import { today } from '@/lib/dates';
 import { useI18n } from '@/lib/i18n';
@@ -43,7 +43,7 @@ export default function CompanyPage() {
   return (
     <>
       <AppLink href="/companies" className="mb-3 inline-flex items-center gap-1 text-sm text-muted hover:text-ink"><ChevronLeft size={16} aria-hidden />{t('nav.companies')}</AppLink>
-      <PageHeader title={company.name} lead={company.industry}>
+      <PageHeader title={<span className="flex items-center gap-4"><Monogram name={company.name} size={48} />{company.name}</span>} lead={[company.industry, company.city].filter(Boolean).join(', ')}>
         {isAdmin(me) && <><Button icon={Trash2} onClick={() => void removeCompany()}>{t('delete')}</Button><Button icon={Pencil} onClick={() => setForm('company')}>{t('edit')}</Button></>}
         {manages && <Button icon={Plus} variant="primary" onClick={() => setForm('transaction')}>{t('new_transaction')}</Button>}
       </PageHeader>

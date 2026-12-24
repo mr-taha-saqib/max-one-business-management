@@ -44,6 +44,7 @@ export function formatters(lang: Lang) {
   const compactMoney = new Intl.NumberFormat(l, { style: 'currency', currency: CURRENCY, notation: 'compact', maximumFractionDigits: 1 });
   const percent = new Intl.NumberFormat(l, { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' });
   const date = new Intl.DateTimeFormat(l, { day: 'numeric', month: 'short', year: 'numeric' });
+  const full = new Intl.DateTimeFormat(l, { weekday: 'long', day: 'numeric', month: 'long' });
   const short = new Intl.DateTimeFormat(l, { day: 'numeric', month: 'short' });
   const month = new Intl.DateTimeFormat(l, { month: 'short' });
   const monthYear = new Intl.DateTimeFormat(l, { month: 'long', year: 'numeric' });
@@ -56,6 +57,7 @@ export function formatters(lang: Lang) {
     compactMoney: (n: number) => compactMoney.format(n),
     percent: (n: number) => percent.format(n),
     date: (s: string) => date.format(parseISODate(s)),
+    fullDate: (s: string) => { const d = full.format(parseISODate(s)); return d.charAt(0).toUpperCase() + d.slice(1); },
     shortDate: (s: string) => short.format(parseISODate(s)),
     month: (ym: string) => month.format(parseISODate(`${ym}-01`)),
     monthYear: (ym: string) => monthYear.format(parseISODate(`${ym}-01`)),

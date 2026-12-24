@@ -77,7 +77,7 @@ export default function ProjectsPage() {
     { key: 'priority', label: t('priority'), sort: (p) => priorityRank(p.priority), cell: (p) => <PriorityLabel priority={p.priority} />, from: 'lg' },
     { key: 'progress', label: t('progress'), sort: (p) => projectProgress(p, data.tasks), cell: (p) => <Progress value={projectProgress(p, data.tasks)} label={t('progress')} className="w-36" />, from: 'md' },
     { key: 'team', label: t('team'), cell: (p) => <People list={data.profiles.filter((x) => x.id === p.manager_id || p.member_ids.includes(x.id))} />, from: 'xl' },
-    { key: 'due', label: t('deadline'), sort: (p) => p.due_date, cell: (p) => <DueDate date={p.due_date} done={p.status === 'completed'} />, from: 'sm' },
+    { key: 'due', label: t('deadline'), sort: (p) => `${p.status === 'completed' ? 1 : 0}${p.due_date}`, cell: (p) => <DueDate date={p.due_date} done={p.status === 'completed'} />, from: 'sm' },
   ];
   return (
     <>

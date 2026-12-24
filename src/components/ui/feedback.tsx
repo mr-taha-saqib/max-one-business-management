@@ -33,7 +33,7 @@ export function Dialog({ title, onClose, children, wide }: { title: string; onCl
 }
 
 // ---------- toasts ----------
-interface Toast { id: number; tone: 'good' | 'bad'; key: MessageKey }
+interface Toast { id: number; tone: 'good' | 'bad'; key: MessageKey; undo?: () => void }
 let toasts: Toast[] = [];
 const none: Toast[] = [];
 let counter = 0;
@@ -41,11 +41,11 @@ const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 const dismiss = (id: number) => { toasts = toasts.filter((x) => x.id !== id); emit(); };
 
-export function toast(key: MessageKey, tone: Toast['tone'] = 'good') {
+export function toast(key: MessageKey, tone: Toast['tone'] = 'good', undo?: () => void) {
   const id = ++counter;
-  toasts = [...toasts.slice(-2), { id, tone, key }];
+  toasts = [...toasts.slice(-2), { id, tone, key, undo }];
   emit();
-  setTimeout(() => dismiss(id), tone === 'bad' ? 7000 : 3500);
+  setTimeout(() => dismiss(id), tone === 'bad' || undo ? 7000 : 3500);
 }
 
 export function toastError(e: unknown) {
@@ -75,6 +75,7 @@ export function Toasts() {
         <div key={x.id} className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl bg-nav py-2 pr-2 pl-4 text-white shadow-xl ring-1 ring-white/10">
           {x.tone === 'good' ? <CircleCheck size={18} className="shrink-0 text-[#5fd0ab]" aria-hidden /> : <CircleAlert size={18} className="shrink-0 text-saffron" aria-hidden />}
           <span className="text-sm">{t(x.key)}</span>
+          {x.undo && <button type="button" className="rounded-md px-2 py-1 text-sm font-semibold text-saffron hover:bg-white/10" onClick={() => { dismiss(x.id); x.undo?.(); }}>{t('undo')}</button>}
           <IconButton icon={X} label={t('close')} className="text-white/70 hover:bg-white/10 hover:text-white" onClick={() => dismiss(x.id)} />
         </div>
       ))}

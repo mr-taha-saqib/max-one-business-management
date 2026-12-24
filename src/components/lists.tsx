@@ -11,11 +11,14 @@ import { TASK_STATUSES, type Activity, type Project, type ProjectEntry, type Tas
 import { DueDate, PriorityLabel, priorityRank, StatusBadge, TaskBadge } from './labels';
 import { TaskForm } from './forms';
 import { AppLink, Avatar, Button, cx, Empty, IconButton, Progress } from './ui/basics';
-import { confirm, run } from './ui/feedback';
+import { confirm, run, toast } from './ui/feedback';
 import { DataTable, type Column } from './ui/table';
 
 export const setTaskStatus = (task: Task, status: TaskStatus) =>
-  run(() => update('tasks', task.id, { status, completed_at: status === 'done' ? new Date().toISOString() : null }), status === 'done' ? 'task_completed' : undefined);
+  run(async () => {
+    await update('tasks', task.id, { status, completed_at: status === 'done' ? new Date().toISOString() : null });
+    if (status === 'done') toast('task_completed', 'good', () => void run(() => update('tasks', task.id, { status: task.status, completed_at: null })));
+  });
 
 export function TaskTable({ tasks, showProject, empty }: { tasks: Task[]; showProject?: boolean; empty: React.ReactNode }) {
   const { t } = useI18n();
@@ -55,7 +58,7 @@ export function TaskTable({ tasks, showProject, empty }: { tasks: Task[]; showPr
     },
     { key: 'priority', label: t('priority'), sort: (x) => priorityRank(x.priority), cell: (x) => <PriorityLabel priority={x.priority} />, from: 'lg' },
     { key: 'assignee', label: t('assignee'), sort: (x) => person(x.assignee_id) ?? '', from: 'lg', cell: (x) => (person(x.assignee_id) ? <span className="inline-flex items-center gap-2 whitespace-nowrap"><Avatar name={person(x.assignee_id)!} size={26} />{showProject ? person(x.assignee_id) : <span className="sr-only">{person(x.assignee_id)}</span>}</span> : <span className="text-muted">{t('nobody')}</span>) },
-    { key: 'due', label: t('deadline'), sort: (x) => x.due_date ?? '9999', cell: (x) => <DueDate date={x.due_date} done={x.status === 'done'} />, from: 'md' },
+    { key: 'due', label: t('deadline'), sort: (x) => `${x.status === 'done' ? 1 : 0}${x.due_date ?? '9999'}`, cell: (x) => <DueDate date={x.due_date} done={x.status === 'done'} />, from: 'md' },
     {
       key: 'actions', label: '', right: true,
       cell: (x) => managesProject(me, project(x)) && (
