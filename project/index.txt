@@ -1,0 +1,39 @@
+1:"$Sreact.fragment"
+2:"/holdwise-business-management/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/holdwise-business-management/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+8:"/holdwise-business-management/_next/static/chunks/3fx6c50rjb520.js"
+9:"/holdwise-business-management/_next/static/chunks/2kzuxlv540fq2.js"
+a:"/holdwise-business-management/_next/static/chunks/3jd74wyi19sjm.js"
+b:"/holdwise-business-management/_next/static/chunks/426797o60q3uh.js"
+c:"/holdwise-business-management/_next/static/chunks/2juqa2rva6mtj.js"
+d:I[33204,["$2","$8","$9","$a","$b","$c"],"Shell"]
+e:"$Sreact.suspense"
+f:I[28985,["$2","$8","$9","$a","$b","$c"],"Skeleton"]
+10:"/holdwise-business-management/_next/static/chunks/0olq4pnhyb_pt.js"
+11:I[98247,["$2","$8","$9","$a","$b","$c","$10"],"default"]
+15:I[47257,["$2"],"ClientPageRoot"]
+16:"/holdwise-business-management/_next/static/chunks/2gv3vylhispyh.js"
+17:I[24893,["$2","$8","$9","$a","$b","$c","$16"],"default"]
+1a:I[97367,["$2"],"OutletBoundary"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1f:"MetadataBoundary"
+20:I[97367,["$2"],"$1f"]
+22:I[68027,["$2"],"default",1]
+:HL["/holdwise-business-management/_next/static/chunks/34e5o9c6rqv06.css","style"]
+:HC["/",""]
+13:X
+14:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L15",null,{"Component":"$17","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@18","$@19"]}}],[["$","script","script-0",{"src":"/holdwise-business-management/_next/static/chunks/2gv3vylhispyh.js","async":true,"nonce":"$undefined"}]],["$","$L1a",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]]}],"p":false,"v":null}}]]
+12:[["children",{"s":"project","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$13"},"c":"$Q14"}]]
+7:[["children",{"s":"(app)","h":512,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/holdwise-business-management/_next/static/chunks/3fx6c50rjb520.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/holdwise-business-management/_next/static/chunks/2kzuxlv540fq2.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/holdwise-business-management/_next/static/chunks/3jd74wyi19sjm.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/holdwise-business-management/_next/static/chunks/426797o60q3uh.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/holdwise-business-management/_next/static/chunks/2juqa2rva6mtj.js","async":true,"nonce":"$undefined"}]],["$","$Ld",null,{"children":["$","$e",null,{"fallback":["$","$Lf",null,{}],"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$11","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/holdwise-business-management/_next/static/chunks/0olq4pnhyb_pt.js","async":true,"nonce":"$undefined"}]],"template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"grid min-h-dvh place-items-center p-6 text-center","children":["$","div",null,{"children":[["$","h1",null,{"className":"text-2xl","children":["Page not found ",["$","span",null,{"lang":"pl","className":"block text-lg font-normal text-muted","children":"Nie znaleziono strony"}]]}],["$","$L6",null,{"href":"/","className":"mt-6 inline-flex h-10 items-center rounded-lg bg-brand px-4 font-medium text-brand-ink","children":"Holdwise"}]]}]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q12"}]]
+0:{"P":null,"c":["","project",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/holdwise-business-management/_next/static/chunks/34e5o9c6rqv06.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/holdwise-business-management/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{var t=localStorage.getItem('holdwise-theme')}catch(e){}var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light'})()"}}]]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"grid min-h-dvh place-items-center p-6 text-center","children":["$","div",null,{"children":[["$","h1",null,{"className":"text-2xl","children":["Page not found ",["$","span",null,{"lang":"pl","className":"block text-lg font-normal text-muted","children":"Nie znaleziono strony"}]]}],["$","$L6",null,{"href":"/","className":"mt-6 inline-flex h-10 items-center rounded-lg bg-brand px-4 font-medium text-brand-ink","children":"Holdwise"}]]}]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":"$L1e"}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":"$L21"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$22",[["$","link","0",{"rel":"stylesheet","href":"/holdwise-business-management/_next/static/chunks/34e5o9c6rqv06.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"cU75gblxvvIetKWgalFhk"}
+13:C
+18:{}
+19:"$14:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+1e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0e2a22"}]]
+23:I[27201,["$2"],"IconMark"]
+1b:null
+21:[["$","title","0",{"children":"Holdwise"}],["$","meta","1",{"name":"description","content":"Projects, money, people and documents for every company in the group, in one place."}],["$","meta","2",{"name":"application-name","content":"Holdwise"}],["$","link","3",{"rel":"manifest","href":"/holdwise-business-management/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","4",{"name":"robots","content":"noindex, nofollow"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"Holdwise"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}],["$","link","8",{"rel":"icon","href":"/holdwise-business-management/icons/icon.svg","type":"image/svg+xml"}],["$","link","9",{"rel":"icon","href":"/holdwise-business-management/icons/icon-192.png","sizes":"192x192"}],["$","link","10",{"rel":"apple-touch-icon","href":"/holdwise-business-management/icons/apple-touch-icon.png"}],["$","$L23","11",{}]]

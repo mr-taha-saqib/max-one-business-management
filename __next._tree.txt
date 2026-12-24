@@ -1,0 +1,5 @@
+:HL["/holdwise-business-management/_next/static/chunks/34e5o9c6rqv06.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"(app)","h":96,"c":"$Q2"}]]
+0:{"b":"cU75gblxvvIetKWgalFhk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
