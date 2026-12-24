@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { BASE_PATH } from './config';
 
 interface InstallEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> }
 let event: InstallEvent | null = null;
@@ -9,7 +10,7 @@ export function registerPWA() {
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); event = e as InstallEvent; emit(); });
   window.addEventListener('appinstalled', () => { event = null; emit(); });
   if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
-    navigator.serviceWorker.register('/sw.js').catch((e) => console.error('Service worker registration failed', e));
+    navigator.serviceWorker.register(`${BASE_PATH}/sw.js`).catch((e) => console.error('Service worker registration failed', e));
   }
 }
 

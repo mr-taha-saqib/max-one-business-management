@@ -48,6 +48,14 @@ Supabase's built-in email service only sends a few messages per hour. Connect yo
 
 `supabase/seed.sql` holds the demo data if you want it in a test database. Never load it next to real records.
 
+## Publish on GitHub Pages (free)
+
+Every push to `main` builds the site as plain files and puts them on the `gh-pages` branch (`.github/workflows/pages.yml`). Switch it on once under **Settings > Pages**: choose **Deploy from a branch**, then `gh-pages` and `/ (root)`. The address is `https://<user>.github.io/<repository>/`.
+
+GitHub does not allow Pages for running a commercial online service, so use it for the demo and a regular host for the real thing.
+
+The same files work on any static host: `STATIC_EXPORT=1 npm run build` writes them to `out/`. Set `BASE_PATH=/folder` if the site does not sit at the root of its domain.
+
 ## Deploy to Vercel
 
 1. On [vercel.com/new](https://vercel.com/new), import this repository. Vercel detects Next.js; no settings need changing.

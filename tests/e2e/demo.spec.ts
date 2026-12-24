@@ -41,7 +41,7 @@ test('project: create, assign, task, progress, edit, delete, and it survives a r
   await expect(page.getByRole('heading', { name: 'Test bridge north' })).toBeVisible();
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByRole('dialog', { name: 'Delete project' }).getByRole('button', { name: 'Delete' }).click();
-  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page).toHaveURL(/\/projects\/?$/);
   await expect(page.getByText('Test bridge north')).toBeHidden();
 });
 
@@ -140,7 +140,7 @@ test('companies and people: add, assign, protect records and the last admin', as
   await page.getByRole('link', { name: /Fresh Co/ }).click();
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
-  await expect(page).toHaveURL(/\/companies$/);
+  await expect(page).toHaveURL(/\/companies\/?$/);
   await page.getByRole('link', { name: /Norda Build/ }).click();
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
@@ -205,7 +205,7 @@ test('backup: download, change, restore', async ({ page }) => {
 test('offline: every page opens, and changes are kept', async ({ page, context }) => {
   await enter(page, 'Admin / President');
   await page.evaluate(() => navigator.serviceWorker.ready);
-  await expect.poll(() => page.evaluate(async () => (await (await caches.open('holdwise-pages-v1')).keys()).length)).toBe(13);
+  await expect.poll(() => page.evaluate(async () => (await (await caches.open('holdwise-pages-v2')).keys()).length)).toBe(13);
   await page.reload();
   await context.setOffline(true);
   for (const path of [...PATHS, '/project?id=00000000-0000-4000-8000-000000400013', '/company?id=00000000-0000-4000-8000-000000200003']) {

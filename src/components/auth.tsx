@@ -2,7 +2,7 @@
 
 import { ArrowRight, BriefcaseBusiness, Crown, HardHat, Languages, LogOut, MailCheck, Moon, ShieldAlert, Sun, WifiOff } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { IS_DEMO } from '@/lib/config';
+import { BASE_PATH, IS_DEMO } from '@/lib/config';
 import { supabase } from '@/lib/db/remote';
 import { setLang, useI18n, type MessageKey } from '@/lib/i18n';
 import { demoSignIn, finishRecovery, signOut, sync, useStore } from '@/lib/store';
@@ -96,7 +96,7 @@ function LiveSignIn() {
     if (mode !== 'forgot' && password.length < (mode === 'up' ? 10 : 1)) { setError(mode === 'up' ? 'error.password_short' : 'error.password_required'); return; }
     setBusy(true);
     const auth = supabase().auth;
-    const origin = window.location.origin;
+    const origin = window.location.origin + BASE_PATH;
     try {
       if (mode === 'in') {
         const { error: err } = await auth.signInWithPassword({ email, password });

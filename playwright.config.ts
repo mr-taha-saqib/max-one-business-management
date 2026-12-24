@@ -13,5 +13,5 @@ export default defineConfig({
         { name: 'desktop', testIgnore: ['live.spec.ts', 'mobile.spec.ts'], use: devices['Desktop Chrome'] },
         { name: 'mobile', testMatch: 'mobile.spec.ts', use: devices['Pixel 7'] },
       ],
-  webServer: process.env.LIVE ? undefined : { command: 'npx next start -p 3100', url: 'http://localhost:3100', reuseExistingServer: true },
+  webServer: process.env.BASE_URL ? undefined : { command: 'npx next start -p 3100', url: 'http://localhost:3100', reuseExistingServer: true },
 });

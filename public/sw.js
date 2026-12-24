@@ -3,17 +3,26 @@
  * Keeps the application shell available offline. Business data is not cached here: it lives in
  * IndexedDB, and requests to Supabase always go straight to the network.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
+// The app may live in a folder, as on GitHub Pages.
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');
+// '/projects' and '/projects/' are the same page.
+const pageKey = (pathname) => pathname.slice(BASE.length).replace(/(.)\/$/, '$1') || '/';
 const PAGES = `holdwise-pages-${VERSION}`;
 const ASSETS = `holdwise-assets-${VERSION}`;
 const ROUTES = ['/', '/section', '/projects', '/project', '/tasks', '/companies', '/company', '/finance', '/team', '/reports', '/documents', '/activity', '/settings'];
 
+// A redirected response may not answer a navigation, so only its content is kept.
+async function plain(response) {
+  return response.redirected ? new Response(await response.blob(), { status: 200, headers: response.headers }) : response;
+}
+
 async function cachePage(route) {
-  const response = await fetch(route, { cache: 'reload' });
-  if (!response.ok || response.redirected) throw new Error(`Could not cache ${route}`);
+  const response = await fetch(BASE + route, { cache: 'reload' });
+  if (!response.ok) throw new Error(`Could not cache ${route}`);
   const html = await response.clone().text();
-  await (await caches.open(PAGES)).put(route, response);
-  return [...html.matchAll(/\/_next\/static\/[^"'\\\s)]+/g)].map((m) => m[0]);
+  await (await caches.open(PAGES)).put(BASE + route, await plain(response));
+  return [...html.matchAll(/(?:\/[\w.-]+)?\/_next\/static\/[^"'\\\s)]+/g)].map((m) => m[0]);
 }
 
 async function cacheAssets(urls) {
@@ -35,7 +44,7 @@ async function cacheAssets(urls) {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const assets = (await Promise.all(ROUTES.map(cachePage))).flat();
-    await cacheAssets([...assets, '/icons/icon-192.png', '/icons/icon-512.png', '/manifest.webmanifest']);
+    await cacheAssets([...assets, ...['/icons/icon-192.png', '/icons/icon-512.png', '/manifest.webmanifest'].map((p) => BASE + p)]);
     await self.skipWaiting();
   })());
 });
@@ -57,25 +66,25 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
-        if (response.ok && ROUTES.includes(url.pathname)) {
+        if (response.ok && ROUTES.includes(pageKey(url.pathname))) {
           const copy = response.clone();
           event.waitUntil((async () => {
             const html = await copy.clone().text();
-            await (await caches.open(PAGES)).put(url.pathname, copy);
-            await cacheAssets([...html.matchAll(/\/_next\/static\/[^"'\\\s)]+/g)].map((m) => m[0]));
+            await (await caches.open(PAGES)).put(BASE + pageKey(url.pathname), await plain(copy));
+            await cacheAssets([...html.matchAll(/(?:\/[\w.-]+)?\/_next\/static\/[^"'\\\s)]+/g)].map((m) => m[0]));
           })().catch(() => {}));
         }
         return response;
       } catch {
         const cache = await caches.open(PAGES);
-        return (await cache.match(url.pathname)) || (await cache.match('/')) || Response.error();
+        return (await cache.match(BASE + pageKey(url.pathname))) || (await cache.match(`${BASE}/`)) || Response.error();
       }
     })());
     return;
   }
 
   // Build files have a content hash in their name, so a cached copy is always correct.
-  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest') {
+  if (url.pathname.startsWith(`${BASE}/_next/static/`) || url.pathname.startsWith(`${BASE}/icons/`) || url.pathname === `${BASE}/manifest.webmanifest`) {
     event.respondWith((async () => {
       const cache = await caches.open(ASSETS);
       const hit = await cache.match(request, { ignoreVary: true });

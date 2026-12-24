@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
+import { BASE_PATH } from '@/lib/config';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -16,7 +17,7 @@ export function AppLink({ href, onClick, ...rest }: Omit<ComponentProps<typeof L
         onClick?.(e);
         if (!e.defaultPrevented && !navigator.onLine && !e.metaKey && !e.ctrlKey) {
           e.preventDefault();
-          window.location.assign(href);
+          window.location.assign(BASE_PATH + href);
         }
       }}
       {...rest}
@@ -27,7 +28,7 @@ export function AppLink({ href, onClick, ...rest }: Omit<ComponentProps<typeof L
 /** Navigation from code, with the same offline behaviour as AppLink. */
 export function useGo() {
   const router = useRouter();
-  return (href: string) => { if (navigator.onLine) router.push(href); else window.location.assign(href); };
+  return (href: string) => { if (navigator.onLine) router.push(href); else window.location.assign(BASE_PATH + href); };
 }
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';

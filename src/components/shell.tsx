@@ -3,7 +3,7 @@
 import {
   Bell, Building2, CircleAlert, CloudOff, Download, FileText, FolderKanban, History, LayoutDashboard, ListChecks, LogOut, Menu, NotebookPen, RefreshCw, Search, Settings, Users, Wallet, X, type LucideIcon,
 } from 'lucide-react';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname as useRawPathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { IS_DEMO } from '@/lib/config';
 import { useI18n, type MessageKey } from '@/lib/i18n';
@@ -15,6 +15,9 @@ import { LangThemeSwitch, NewPassword, NoAccess, SignIn } from './auth';
 import { SECTION_ICONS, useSectionName } from './labels';
 import { AppLink, Avatar, cx, IconButton, Mark, Skeleton, useGo } from './ui/basics';
 import { confirm, Confirmation, run, Toasts } from './ui/feedback';
+
+/** File hosts add a slash to every address. */
+const usePathname = () => useRawPathname().replace(/(.)\/$/, '$1');
 
 interface Item { href: string; label: MessageKey; icon: LucideIcon; finance?: boolean }
 const NAV: Item[] = [
